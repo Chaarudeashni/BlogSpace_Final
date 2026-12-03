@@ -1,0 +1,29 @@
+# Render Blueprint: Render reads this file to create the web service for you.
+# Dashboard -> New -> Blueprint -> pick your GitHub repo.
+services:
+  - type: web
+    name: blogspace
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix BlogSpace-Backend
+    startCommand: node BlogSpace-Backend/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET          # Render generates a strong random value for you
+        generateValue: true
+      - key: DB_SSL
+        value: "true"
+      - key: DB_PORT
+        value: "4000"            # TiDB Cloud port; change it if your database uses another
+      - key: DB_HOST             # The values below are secrets: you type them in the Render dashboard
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false

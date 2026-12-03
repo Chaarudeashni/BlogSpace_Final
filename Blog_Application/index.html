@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BlogSpace - share your thoughts, explore new ideas and discover amazing stories.">
+    <meta name="theme-color" content="#33279c">
+    <title>BlogSpace | Home</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2333279c'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/config.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="home">
+
+    <!-- The navigation bar is drawn by js/script.js (it changes when you log in) -->
+    <header class="site-header" id="siteHeader"></header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <h1>Welcome to BlogSpace</h1>
+                <p>Share your thoughts, explore new ideas and discover amazing stories.</p>
+                <a href="register.html" class="btn" id="heroCta">Get started</a>
+                <label class="visually-hidden" for="searchInput">Search blog posts</label>
+                <input type="search" id="searchInput" class="search-box" placeholder="Search posts by title, topic or author..." autocomplete="off">
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Latest posts</h2>
+                <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+                <p class="results-count" id="resultsCount" aria-live="polite"></p>
+                <div class="blog-grid" id="blogContainer"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span data-year>2026</span> BlogSpace. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
